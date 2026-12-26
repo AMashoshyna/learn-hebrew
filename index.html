@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1668c7">
+<title>Hebrew cards</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><button id="menuBtn" aria-label="Menu">☰</button><span id="count"></span><button id="snd"></button><button id="edit">✎</button><button id="flag">⚑</button></header>
+<main id="main"></main>
+
+<dialog id="menu">
+  <h2>Menu</h2>
+  <p id="msg" role="status"></p>
+  <h3>Lessons</h3><div id="lessons"></div>
+  <h3>Data</h3>
+  <label class="btn">Import lesson or backup<input type="file" id="file" accept=".json,application/json" hidden></label>
+  <button id="export">Export backup</button>
+  <button id="add">Add a word</button>
+  <h3>Flagged cards</h3><div id="flagged"></div>
+  <p class="small" id="voice"></p>
+  <button id="close">Close</button>
+</dialog>
+
+<dialog id="editor">
+  <form method="dialog">
+    <h2 id="editTitle"></h2>
+    <label>English<input id="fEn" required></label>
+    <label>Hebrew<input id="fHe" dir="rtl" lang="he" required></label>
+    <label>Note (gender, plural)<input id="fNote"></label>
+    <div class="row"><button value="cancel" formnovalidate>Cancel</button><button value="save">Save</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
